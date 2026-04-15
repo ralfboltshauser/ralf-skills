@@ -1,63 +1,17 @@
 # ralf-skills
 
-Personal [agent skills](https://cursor.com/docs/skills) — versioned here, consumed by Cursor (and optionally other agents) via symlinks so changes in this repo apply immediately.
+Agent skills I built for my own workflows—shared here because they’re general enough for others to reuse.
 
-## Layout
-
-```text
-skills/
-  <skill-name>/
-    SKILL.md       # required (frontmatter name must match folder)
-    reference.md   # optional
-```
-
-## Live symlinks (repo is source of truth)
-
-Canonical files live under `skills/<name>/`. Your editor loads skills from a fixed directory (e.g. `~/.cursor/skills/`). Point that directory at this repo with **one symlink per skill**:
-
-- **`~/.cursor/skills/<name>`** → **`/absolute/path/to/ralf-skills/skills/<name>`**
-
-After cloning or adding a skill, run:
+## Installation
 
 ```bash
-chmod +x ./scripts/link-agent-skills.sh
-./scripts/link-agent-skills.sh
+pnpx skills@latest add ralfboltshauser/ralf-skills
 ```
-
-- If a skill name already exists as a **real directory**, it is **moved aside** to `<name>.bak.<timestamp>` (not deleted), then replaced with a symlink.
-- Existing **symlinks** to the same path are left as-is; different targets are replaced.
-
-**Other install roots** (same script):
-
-```bash
-AGENT_SKILLS_DEST="$HOME/.claude/skills" ./scripts/link-agent-skills.sh
-```
-
-**Dry run:**
-
-```bash
-DRY_RUN=1 ./scripts/link-agent-skills.sh
-```
-
-## Install via `npx skills` (copy, not symlink)
-
-For machines where you want the CLI to install into `~/.cursor/skills` without linking:
-
-```bash
-npx skills add ralfboltshauser/ralf-skills --list
-npx skills add ralfboltshauser/ralf-skills --skill basic-setup -a cursor -g
-```
-
-On your dev machine, prefer the symlink workflow above so this repo stays the single source of truth.
 
 ## Skills
 
-| Skill         | Purpose |
-| ------------- | ------- |
-| `basic-setup` | Greenfield Next.js: tooling checks → GitHub → Vercel+Git → Neon (region from user/geo) → Drizzle migrations-only → Better Auth → minimal UI; optional AI SDK. |
+### Basic-setup
 
-## References
+Use this after you have an empty Next.js project in place. Run `/basic-setup` and it walks through database + ORM, auth, hooking up the GitHub repo, and getting Vercel deployment sorted.
 
-- [skills.sh](https://skills.sh)
-- [vercel-labs/skills CLI](https://github.com/vercel-labs/skills)
-- [agentskills.io](https://agentskills.io)
+You’ll need the [Vercel CLI](https://vercel.com/docs/cli) and [GitHub CLI](https://cli.github.com/) installed and logged in before you start.
